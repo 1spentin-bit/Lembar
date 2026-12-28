@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffdf9"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/icon192.png">
+<meta name="description" content="Baca buku pribadi, susun lemari, dan lanjutkan membaca di perangkat lain bersama Lembar.">
+<title>Lembar</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="stories.js"></script><script defer src="vendor/fflate.js"></script><script defer src="sync.js"></script><script defer src="main.js"></script>
+</head>
+<body>
+<input type="file" id="files" accept=".pdf,.txt,.epub,application/pdf,application/epub+zip,text/plain" hidden multiple>
+<div id="library" hidden>
+<header><div class="bar wrap">
+<button class="brand" data-a="home"><svg viewBox="0 0 38 36" fill="currentColor" aria-hidden="true"><path d="M9 13a10 10 0 0 1 20 0L19 18Z" fill="#ffad42"/><path d="M1 11q9 0 16.5 6v18Q10 29 1 29zm36 0q-9 0-16.5 6v18Q28 29 37 29z"/></svg>Lembar</button>
+<nav id="nav"></nav>
+<div class="tools"><button data-a="syncMenu" id="syncBtn" aria-label="Sinkronisasi dan perangkat"></button><button data-a="search" data-icon="search" aria-label="Cari buku"></button><button data-a="theme" id="mode" aria-label="Mode malam"></button><button class="action" data-a="add"><span data-icon="plus"></span>Tambah Buku</button></div>
+</div></header>
+<main class="wrap">
+<div id="searchBox" hidden><span data-icon="search"></span><input type="search" id="query" placeholder="Cari judul atau penulis" aria-label="Cari judul atau penulis"><button data-a="clear" data-icon="close" aria-label="Tutup pencarian"></button></div>
+<section id="feature"></section>
+<section id="cabinets" hidden></section><section id="bookSection"><div id="crumb" hidden></div><div class="row"><h2 id="shelfTitle"></h2><span class="grow"></span><button data-a="sort" id="sortBtn" aria-label="Urutkan buku" data-icon="sort"></button><button data-a="layout" id="layoutBtn" aria-label="Ubah tampilan"></button></div>
+<div id="cabinetActions" hidden></div><div id="filters"></div>
+<div id="shelf"></div></section>
+</main>
+</div>
+<section hidden id="reader">
+<div id="readBar" class="row"><button data-a="back" data-icon="back" aria-label="Kembali"></button><strong id="bookName"></strong><button data-a="settings" id="aa">Aa</button><button data-a="bookmark" id="bookmark" aria-label="Tandai halaman"></button></div>
+<div id="paper"><article id="page"></article></div>
+<div id="foot"><input aria-label="Pilih halaman" type="range" min="1" max="4" id="range"><div class="row"><button data-a="prev" data-icon="left" aria-label="Halaman sebelumnya" id="prev"></button><button id="counter" data-a="jump"></button><button id="next" data-a="next" aria-label="Halaman berikutnya"></button></div></div>
+</section>
+<div hidden id="dim"><section id="panel" role="dialog" aria-modal="true"></section></div>
+<div id="busy">Membuka koleksi…</div><div hidden id="toast" role="status"></div>
+</body></html>
